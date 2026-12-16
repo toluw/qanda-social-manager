@@ -82,10 +82,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (
-    nextUrl.pathname.startsWith('/auth/register') &&
-    process.env.DISABLE_REGISTRATION === 'true'
-  ) {
+  if (nextUrl.pathname.startsWith('/auth/register')) {
     return NextResponse.redirect(new URL('/auth/login', nextUrl.href));
   }
 
@@ -129,6 +126,20 @@ export async function proxy(request: NextRequest) {
         expires: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
       });
       return redirect;
+    }
+    if (
+      (nextUrl.pathname === '/auth' || nextUrl.pathname === '/auth/') &&
+      !(
+        nextUrl.searchParams.get('provider') &&
+        nextUrl.searchParams.get('code')
+      )
+    ) {
+      const loginUrl = new URL('/auth/login', nextUrl.href);
+      const returnUrl = nextUrl.searchParams.get('returnUrl');
+      if (returnUrl) {
+        loginUrl.searchParams.set('returnUrl', returnUrl);
+      }
+      return NextResponse.redirect(loginUrl);
     }
     return topResponse;
   }

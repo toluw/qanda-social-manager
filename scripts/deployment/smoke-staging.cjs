@@ -43,14 +43,24 @@ const origin = 'http://127.0.0.1:4008';
       if (!rootResponse || rootResponse.status() !== 200 || rootPath !== '/auth/login')
         throw new Error('Signed-out root redirect to /auth/login failed');
       console.log(JSON.stringify({ width, path: '/', redirectedTo: rootPath, status: rootResponse.status() }));
-      for (const path of ['/auth/login', '/auth', '/legal.html']) {
+      const authResponse = await page.goto(origin + '/auth', { waitUntil: 'load', timeout: 90000 });
+      const authRedirectPath = new URL(page.url()).pathname;
+      if (!authResponse || authResponse.status() !== 200 || authRedirectPath !== '/auth/login')
+        throw new Error('Disabled /auth redirect to /auth/login failed');
+      console.log(JSON.stringify({ width, path: '/auth', redirectedTo: authRedirectPath, status: authResponse.status() }));
+      for (const path of ['/auth/login', '/legal.html']) {
         const response = await page.goto(origin + path, { waitUntil: 'load', timeout: 90000 });
-        const result = await page.evaluate(() => ({
+        const result = await page.evaluate((currentPath) => ({
           brand: document.body.innerText.includes('Q and A Social Manager'),
           overflow: document.documentElement.scrollWidth > innerWidth,
           brokenImages: [...document.images].filter(img => !img.complete || !img.naturalWidth).length,
-        }));
-        if (response.status() !== 200 || !result.brand || result.overflow || result.brokenImages)
+          loginLinksValid:
+            currentPath !== '/auth/login' ||
+            (Boolean(document.querySelector('a[href="https://social.qanda.ng"]')) &&
+              Boolean(document.querySelector('a[href="https://social.qanda.ng/signup/"]')) &&
+              !document.querySelector('a[href="/auth"]')),
+        }), path);
+        if (response.status() !== 200 || !result.brand || result.overflow || result.brokenImages || !result.loginLinksValid)
           throw new Error('Signed-out page validation failed');
         console.log(JSON.stringify({ width, path, status: response.status(), ...result }));
       }
@@ -59,12 +69,25 @@ const origin = 'http://127.0.0.1:4008';
     // No production passwords, OAuth keys or tokens are used or printed.
     const email = `local-smoke-${Date.now()}@example.test`;
     const password = crypto.randomBytes(24).toString('hex');
-    await page.goto(origin + '/auth', { waitUntil: 'load' });
-    await page.locator('input[name=email]').fill(email);
-    await page.locator('input[name=password]').fill(password);
-    await page.locator('input[name=company]').fill('Local Staging Smoke');
-    await page.locator('form button[type=submit]').click();
-    await page.waitForURL(url => !url.pathname.startsWith('/auth'), { timeout: 90000 });
+    const regOk = await page.evaluate(
+      async ({ email, password }) => {
+        const res = await fetch('https://postiz.qanda.ng/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email,
+            password,
+            company: 'Local Staging Smoke',
+            provider: 'LOCAL',
+            providerToken: '',
+          }),
+        });
+        return res.ok;
+      },
+      { email, password }
+    );
+    if (!regOk) throw new Error('Disposable local account registration failed');
     await context.clearCookies();
     await page.goto(origin + '/auth/login', { waitUntil: 'load' });
     await page.locator('input[name=email]').fill(email);

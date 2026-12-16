@@ -70,6 +70,14 @@ export function Login() {
     <FormProvider {...form}>
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
+          <div className="mb-[12px]">
+            <a
+              href="https://social.qanda.ng"
+              className="inline-flex items-center gap-[6px] text-[13px] text-white/75 hover:text-white underline underline-offset-4"
+            >
+              &larr; {t('back_to_marketing_home', 'Back to social.qanda.ng')}
+            </a>
+          </div>
           <div>
             <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
               {t('sign_in', 'Sign In')}
@@ -170,9 +178,12 @@ export function Login() {
                 </div>
                 <p className="mt-4 text-sm">
                   {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
-                  <Link href="/auth" className="underline cursor-pointer">
+                  <a
+                    href="https://social.qanda.ng/signup/"
+                    className="underline hover:font-bold cursor-pointer"
+                  >
                     {t('sign_up', 'Sign Up')}
-                  </Link>
+                  </a>
                 </p>
                 <p className="mt-4 text-sm">
                   <Link
