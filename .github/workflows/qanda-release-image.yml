@@ -2,7 +2,7 @@ name: Qanda release image (artifact only)
 on:
   push:
     branches: [security/next-16.4.6]
-    paths: [.github/workflows/qanda-release-image.yml, Dockerfile.release, Dockerfile.release.dockerignore, scripts/deployment/start-release.sh, scripts/deployment/prepare-release-source.py]
+    paths: [.github/workflows/qanda-release-image.yml, Dockerfile.release, Dockerfile.release.dockerignore, scripts/deployment/start-release.sh, scripts/deployment/prepare-release-source.py, apps/frontend/**]
   workflow_dispatch:
 permissions:
   contents: read

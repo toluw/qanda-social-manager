@@ -38,6 +38,11 @@ const origin = 'http://127.0.0.1:4008';
     page.on('pageerror', () => pageErrors++);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      const rootResponse = await page.goto(origin + '/', { waitUntil: 'load', timeout: 90000 });
+      const rootPath = new URL(page.url()).pathname;
+      if (!rootResponse || rootResponse.status() !== 200 || rootPath !== '/auth/login')
+        throw new Error('Signed-out root redirect to /auth/login failed');
+      console.log(JSON.stringify({ width, path: '/', redirectedTo: rootPath, status: rootResponse.status() }));
       for (const path of ['/auth/login', '/auth', '/legal.html']) {
         const response = await page.goto(origin + path, { waitUntil: 'load', timeout: 90000 });
         const result = await page.evaluate(() => ({
