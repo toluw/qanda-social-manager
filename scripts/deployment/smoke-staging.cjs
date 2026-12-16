@@ -74,7 +74,6 @@ const origin = 'http://127.0.0.1:4008';
         const res = await fetch('https://postiz.qanda.ng/api/auth/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
           body: JSON.stringify({
             email,
             password,
