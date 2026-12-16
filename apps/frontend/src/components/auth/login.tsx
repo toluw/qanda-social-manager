@@ -133,6 +133,31 @@ export function Login() {
                   </Link>
                 </div>
               )}
+              <div className="text-[12px]">
+                {t(
+                  'by_signing_in_you_agree_to_our',
+                  'By signing in you agree to our'
+                )}
+                &nbsp;
+                <a
+                  href="https://qanda.ng/terms-and-conditions/"
+                  className="underline hover:font-bold"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  {t('terms_of_service', 'Terms of Service')}
+                </a>
+                &nbsp;
+                {t('and', 'and')}&nbsp;
+                <a
+                  href="https://qanda.ng/privacy-policy-2/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="underline hover:font-bold"
+                >
+                  {t('privacy_policy', 'Privacy Policy')}
+                </a>
+              </div>
               <div className="text-center mt-6">
                 <div className="w-full flex">
                   <Button
