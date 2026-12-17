@@ -98,9 +98,18 @@ const origin = 'http://127.0.0.1:4008';
     console.log('Disposable local account registration and sign-in passed');
     for (const path of ['/launches', '/media', '/settings']) {
       const response = await page.goto(origin + path, { waitUntil: 'load', timeout: 90000 });
-      if (response.status() !== 200 || new URL(page.url()).pathname.startsWith('/auth'))
+      const launchCheck =
+        path !== '/launches'
+          ? { ok: true }
+          : await page.evaluate(() => ({
+              ok:
+                Boolean(document.querySelector('#left-menu a[href="https://social.qanda.ng"]')) &&
+                document.body.innerText.includes('Q and A Social Manager') &&
+                document.documentElement.scrollWidth <= innerWidth,
+            }));
+      if (response.status() !== 200 || new URL(page.url()).pathname.startsWith('/auth') || !launchCheck.ok)
         throw new Error('Authenticated page validation failed');
-      console.log(JSON.stringify({ path, status: response.status(), authenticated: true }));
+      console.log(JSON.stringify({ path, status: response.status(), authenticated: true, ...launchCheck }));
     }
     if (pageErrors || routeFailures) throw new Error('Browser or route errors detected');
     console.log(JSON.stringify({ browserErrors: pageErrors, routeFailures, externalRequestsBlocked: blocked }));

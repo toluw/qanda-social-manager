@@ -1,6 +1,7 @@
 'use client';
 
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
+import { APP_NAME } from '@gitroom/frontend/branding';
 import { Logo } from '@gitroom/frontend/components/new-layout/logo';
 import { jakartaSans } from '@gitroom/frontend/fonts/plus-jakarta-sans/plus.jakarta.sans.font';
 const ModeComponent = dynamic(
@@ -135,7 +136,13 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                       >
                         <div className="flex flex-col h-full gap-[32px] mobile:gap-[16px] flex-1 pt-[12px] pb-[20px] mobile:pb-[12px]">
                           <div className="flex justify-center">
-                            <Logo />
+                            <a
+                              href="https://social.qanda.ng"
+                              className="inline-flex rounded-[8px] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+                              aria-label="Q and A Social Manager — Home"
+                            >
+                              <Logo />
+                            </a>
                           </div>
                           <TopMenu />
                         </div>
@@ -164,8 +171,16 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                             />
                           </svg>
                         </button>
-                        <div className="text-[24px] mobile:text-[20px] font-[600] flex flex-1 min-w-0">
-                          <Title />
+                        <div className="flex flex-1 min-w-0 flex-col justify-center">
+                          <a
+                            href="https://social.qanda.ng"
+                            className="text-[12px] mobile:text-[11px] font-[500] leading-tight text-textItemBlur hover:text-newTextColor truncate self-start"
+                          >
+                            {APP_NAME}
+                          </a>
+                          <div className="text-[24px] mobile:text-[18px] font-[600] leading-tight flex min-w-0">
+                            <Title />
+                          </div>
                         </div>
                         <div className="flex gap-[20px] mobile:gap-[14px] mobile:items-center text-textItemBlur">
                           <StreakComponent />
