@@ -10,6 +10,7 @@ import { jakartaSans } from '@gitroom/frontend/fonts/plus-jakarta-sans/plus.jaka
 import clsx from 'clsx';
 import { VariableContextComponent } from '@gitroom/react/helpers/variable.context';
 import UtmSaver from '@gitroom/helpers/utils/utm.saver';
+import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -17,13 +18,19 @@ export const metadata: Metadata = {
 };
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
+  const cookieStore = await cookies();
+  const initialMode = cookieStore.get('mode')?.value === 'dark' ? 'dark' : 'light';
   return (
     <html>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body
-        className={clsx(jakartaSans.className, 'dark text-primary !bg-primary')}
+        className={clsx(
+          jakartaSans.className,
+          initialMode,
+          'text-primary !bg-primary'
+        )}
       >
         <VariableContextComponent
           language="en"

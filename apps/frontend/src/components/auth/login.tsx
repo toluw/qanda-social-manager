@@ -70,14 +70,6 @@ export function Login() {
     <FormProvider {...form}>
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
-          <div className="mb-[12px]">
-            <a
-              href="https://social.qanda.ng"
-              className="inline-flex items-center gap-[6px] text-[13px] text-white/75 hover:text-white underline underline-offset-4"
-            >
-              &larr; {t('back_to_marketing_home', 'Back to social.qanda.ng')}
-            </a>
-          </div>
           <div>
             <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
               {t('sign_in', 'Sign In')}
@@ -100,11 +92,11 @@ export function Login() {
               </div>
             )}
             <div className="h-[20px] mb-[24px] mt-[24px] relative">
-              <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
+              <div className="absolute w-full h-[1px] bg-[#E5E5E5] top-[50%] -translate-y-[50%]" />
               <div
                 className={`absolute z-[1] justify-center items-center w-full start-0 -top-[4px] flex`}
               >
-                <div className="px-[16px]">{t('or', 'or')}</div>
+                <div className="bg-white px-[16px] text-[#525252]">{t('or', 'or')}</div>
               </div>
             </div>
             <div className="flex flex-col gap-[12px]">
@@ -126,8 +118,8 @@ export function Login() {
                 />
               </div>
               {notActivated && (
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 mb-4">
-                  <p className="text-amber-400 text-sm mb-2">
+                <div className="bg-amber-50 border border-amber-300 rounded-[10px] p-4 mb-4">
+                  <p className="text-amber-900 text-sm mb-2">
                     {t(
                       'account_not_activated',
                       'Your account is not activated yet. Please check your email for the activation link.'
@@ -135,13 +127,13 @@ export function Login() {
                   </p>
                   <Link
                     href="/auth/activate"
-                    className="text-amber-400 underline hover:font-bold text-sm"
+                    className="text-amber-900 underline hover:font-bold text-sm"
                   >
                     {t('resend_activation_email', 'Resend Activation Email')}
                   </Link>
                 </div>
               )}
-              <div className="text-[12px]">
+              <div className="text-[12px] text-[#525252]">
                 {t(
                   'by_signing_in_you_agree_to_our',
                   'By signing in you agree to our'
@@ -149,7 +141,7 @@ export function Login() {
                 &nbsp;
                 <a
                   href="https://qanda.ng/terms-and-conditions/"
-                  className="underline hover:font-bold"
+                  className="text-[#0E0E0E] underline hover:font-bold"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                 >
@@ -161,7 +153,7 @@ export function Login() {
                   href="https://qanda.ng/privacy-policy-2/"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="underline hover:font-bold"
+                  className="text-[#0E0E0E] underline hover:font-bold"
                 >
                   {t('privacy_policy', 'Privacy Policy')}
                 </a>
@@ -176,11 +168,11 @@ export function Login() {
                     {t('sign_in_1', 'Sign in')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
+                <p className="mt-4 text-sm text-[#525252]">
                   {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
                   <a
                     href="https://social.qanda.ng/signup/"
-                    className="underline hover:font-bold cursor-pointer"
+                    className="text-[#0E0E0E] underline hover:font-bold cursor-pointer"
                   >
                     {t('sign_up', 'Sign Up')}
                   </a>
@@ -188,7 +180,7 @@ export function Login() {
                 <p className="mt-4 text-sm">
                   <Link
                     href="/auth/forgot"
-                    className="underline hover:font-bold cursor-pointer"
+                    className="text-[#0E0E0E] underline hover:font-bold cursor-pointer"
                   >
                     {t('forgot_password', 'Forgot password')}
                   </Link>
