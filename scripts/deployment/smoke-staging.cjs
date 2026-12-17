@@ -56,7 +56,9 @@ const origin = 'http://127.0.0.1:4008';
           brokenImages: [...document.images].filter(img => !img.complete || !img.naturalWidth).length,
           loginLinksValid:
             currentPath !== '/auth/login' ||
-            (Boolean(document.querySelector('a[href="https://social.qanda.ng"]')) &&
+            (document.body.classList.contains('light') &&
+              !document.body.innerText.includes('Back to social.qanda.ng') &&
+              Boolean(document.querySelector('a[href="https://social.qanda.ng"]')) &&
               Boolean(document.querySelector('a[href="https://social.qanda.ng/signup/"]')) &&
               !document.querySelector('a[href="/auth"]')),
         }), path);
